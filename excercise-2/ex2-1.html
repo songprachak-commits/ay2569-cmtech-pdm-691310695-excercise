@@ -9,12 +9,39 @@
 	<h1>Workshop คำนวณและแสดงผลแม่สูตรคูณ</h1>
 	<!-- INPUT -->
 	<p>พิมพ์ระบุแม่สูตรคูณที่ต้องการ</p>
-	<input type="number" placeholder="เช่น 9" id=".....">
-	<button onclick=".....">แสดงผล</button>
+	<input type="number" placeholder="เช่น 9" id="numInput">
+	<button onclick="showTable()">แสดงผล</button>
 
 	<hr>
 	<!-- OUTPUT -->
-	<div id="....."></div>
+	<div id="result"></div>
+
+	<script>
+		//อย่าลืมเลือกใช้ฟังก์ชั่นที่เขียนไว้ เพราะมันจะไม่ทำงาน
+		//ถ้าไม่เรียกใช้มักจะเรียกใช้ใน onclick
+		function showTable() {
+			//เชื่อมโยงกับ tag HTML โดยชื่อตรงกันกับ id
+			let num = document.getElementById('numInput').value;
+			let resultBox = document.getElementById('result');
+
+			//การตรวจสอบเงื่อนไข(จริงหรือเท็จ)
+			if (num === "" || num <= 0){
+				resultBox.innerHTML = "กรุณากรอกตัวเลขที่มากกว่า 0";
+				return; //สั่งหยุดการทำงาน
+			    }//end if
+			    //สร้างตัวแปรไว้สำหรับเก็บค่าชั่วคราวก่อนนำไปแสดงผล
+			let output = "";
+
+			//การวนซ้ำ
+			for (let i = 1; i <= 695; i++){
+				let answer = num * i;
+				output = output + num + " x " + i + " = " + answer + "<br>";	
+			}//end for
+
+			resultBox.innerHTML = output;
+
+			}//end function
+	</script>
 
 </body>
 </html>
